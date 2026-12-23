@@ -1,0 +1,37 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: itt632-ollama
+    restart: unless-stopped
+    expose:
+      - "11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - private_saas_net
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: itt632-open-webui
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    ports:
+      - "3000:8080"
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - ENABLE_API_KEY=true
+      - WEBUI_AUTH=true
+      - CORS_ALLOW_ORIGIN=*
+    volumes:
+      - open_webui_data:/app/backend/data
+    networks:
+      - private_saas_net
+
+networks:
+  private_saas_net:
+    driver: bridge
+
+volumes:
+  ollama_data:
+  open_webui_data:

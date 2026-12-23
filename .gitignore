@@ -1,0 +1,24 @@
+# Environment & secrets (never commit real API tokens)
+.env
+*.env
+*.key
+*.pem
+
+# Flutter / Dart / Gradle build artifacts
+**/build/
+**/.dart_tool/
+**/.gradle/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.pub-cache/
+**/.pub/
+*.apk
+*.aab
+*.ipa
+
+# IDE & OS files
+**/.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
